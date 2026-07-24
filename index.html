@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchHub | Personal Web App & Bookmark Directory</title>
+    <meta name="description" content="Centralized dashboard and directory for all web applications, developer tools, custom websites, and bookmarks.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- QR Code Generator Library (CDN) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar / Navigation Header -->
+        <header class="navbar">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-compass-drafting"></i>
+                </div>
+                <div class="brand-info">
+                    <h1>LaunchHub</h1>
+                    <span class="brand-subtitle">Web Directory & App Manager</span>
+                </div>
+            </div>
+
+            <!-- Greeting & Stats Banner -->
+            <div class="header-center">
+                <div class="time-widget">
+                    <span id="current-time">00:00:00 AM</span>
+                    <span id="current-date" class="widget-sub">Loading date...</span>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-pill" title="Total Bookmarks & Apps">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span id="stat-total">0</span> <small>Items</small>
+                    </div>
+                    <div class="stat-pill live" title="Active Live Applications">
+                        <i class="fa-solid fa-circle"></i>
+                        <span id="stat-live">0</span> <small>Live</small>
+                    </div>
+                    <div class="stat-pill favorite" title="Starred Favorites">
+                        <i class="fa-solid fa-star"></i>
+                        <span id="stat-fav">0</span> <small>Starred</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="header-actions">
+                <button class="btn btn-primary" id="btn-add-link">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Add New Link</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-backup-modal" title="Backup / Restore Links">
+                    <i class="fa-solid fa-database"></i>
+                </button>
+                <div class="theme-menu-container">
+                    <button class="btn btn-secondary" id="btn-theme-toggle" title="Toggle Light/Dark Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                    <button class="btn btn-secondary" id="btn-accent-toggle" title="Change Color Accent">
+                        <i class="fa-solid fa-palette"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Layout -->
+        <main class="main-wrapper">
+            <!-- Search & Controls Bar -->
+            <section class="controls-card">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search apps, websites, tags, or URLs... (Press '/' to focus)" autocomplete="off">
+                    <button id="search-clear-btn" class="search-clear hidden" title="Clear Search">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <span class="keyboard-badge">/</span>
+                </div>
+
+                <div class="filters-row">
+                    <!-- Categories Filter -->
+                    <div class="filter-group categories-group" id="category-filters">
+                        <button class="chip active" data-category="all">All Items</button>
+                        <button class="chip" data-category="webapps"><i class="fa-solid fa-rocket"></i> Web Apps</button>
+                        <button class="chip" data-category="websites"><i class="fa-solid fa-globe"></i> Websites</button>
+                        <button class="chip" data-category="tools"><i class="fa-solid fa-wrench"></i> Dev Tools</button>
+                        <button class="chip" data-category="projects"><i class="fa-solid fa-folder-open"></i> Projects</button>
+                        <button class="chip" data-category="bookmarks"><i class="fa-solid fa-bookmark"></i> Bookmarks</button>
+                    </div>
+
+                    <!-- Additional Secondary Filters -->
+                    <div class="controls-right">
+                        <!-- Status Filter Dropdown -->
+                        <div class="select-wrapper">
+                            <i class="fa-solid fa-signal select-icon"></i>
+                            <select id="filter-status">
+                                <option value="all">All Statuses</option>
+                                <option value="live">Live Only</option>
+                                <option value="staging">Staging</option>
+                                <option value="dev">Development</option>
+                                <option value="local">Localhost</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort Options -->
+                        <div class="select-wrapper">
+                            <i class="fa-solid fa-sort select-icon"></i>
+                            <select id="sort-select">
+                                <option value="fav">Favorites First</option>
+                                <option value="name-asc">Title: A-Z</option>
+                                <option value="name-desc">Title: Z-A</option>
+                                <option value="date-new">Recently Added</option>
+                                <option value="clicks">Most Visited</option>
+                            </select>
+                        </div>
+
+                        <!-- View Mode Switcher -->
+                        <div class="view-toggle">
+                            <button id="view-grid-btn" class="view-btn active" title="Grid View">
+                                <i class="fa-solid fa-grip"></i>
+                            </button>
+                            <button id="view-list-btn" class="view-btn" title="List View">
+                                <i class="fa-solid fa-list-ul"></i>
+                            </button>
+                        </div>
+
+                        <!-- Favorites Toggle -->
+                        <button id="fav-only-btn" class="fav-toggle-btn" title="Show Favorites Only">
+                            <i class="fa-solid fa-star"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Filter Indicators / Tag Cloud Bar (Dynamic) -->
+            <div class="tag-bar hidden" id="active-tag-bar">
+                <span class="tag-bar-title"><i class="fa-solid fa-tags"></i> Filtered by Tag:</span>
+                <span class="active-tag-pill" id="active-tag-name">
+                    <span id="active-tag-text">Tag</span>
+                    <i class="fa-solid fa-xmark" id="remove-tag-filter"></i>
+                </span>
+            </div>
+
+            <!-- Links Grid Container -->
+            <section class="links-section">
+                <div id="links-container" class="links-grid">
+                    <!-- Cards injected via JavaScript -->
+                </div>
+
+                <!-- Empty State View -->
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-icon">
+                        <i class="fa-solid fa-magnifying-glass-slash"></i>
+                    </div>
+                    <h3>No items found</h3>
+                    <p id="empty-state-msg">We couldn't find any web app or URL matching your search criteria.</p>
+                    <button class="btn btn-secondary" id="empty-reset-btn">
+                        <i class="fa-solid fa-rotate-left"></i> Clear Filters
+                    </button>
+                </div>
+            </section>
+
+            <!-- URL Scratchpad Drawer / Floating Panel -->
+            <div class="scratchpad-widget" id="scratchpad-widget">
+                <div class="scratchpad-header" id="scratchpad-toggle">
+                    <span><i class="fa-solid fa-note-sticky"></i> Quick URL Scratchpad</span>
+                    <i class="fa-solid fa-chevron-up scratchpad-arrow"></i>
+                </div>
+                <div class="scratchpad-body">
+                    <textarea id="scratchpad-input" placeholder="Paste quick URLs, notes, or IP addresses here... Automatically saved in background."></textarea>
+                    <div class="scratchpad-footer">
+                        <span class="scratchpad-status" id="scratchpad-status">Auto-saved</span>
+                        <button class="btn btn-sm btn-ghost" id="scratchpad-clear">Clear</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+            <p><strong>LaunchHub</strong> &bull; Centralized Personal App Directory & Launchpad</p>
+            <p class="footer-sub">Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>/</kbd> to quickly search your collection.</p>
+        </footer>
+    </div>
+
+    <!-- MODAL: ADD / EDIT LINK -->
+    <div class="modal-overlay hidden" id="modal-link">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-link-title"><i class="fa-solid fa-plus-circle"></i> Add New Link</h3>
+                <button class="modal-close" id="modal-link-close">&times;</button>
+            </div>
+            <form id="link-form" autocomplete="off">
+                <input type="hidden" id="form-link-id">
+                
+                <div class="form-grid">
+                    <!-- Title -->
+                    <div class="form-group full">
+                        <label for="form-title">Application / Website Name *</label>
+                        <input type="text" id="form-title" placeholder="e.g. Book Library App, My Blog, GitHub Repos" required>
+                    </div>
+
+                    <!-- URL -->
+                    <div class="form-group full">
+                        <label for="form-url">Target URL *</label>
+                        <div class="url-input-wrapper">
+                            <input type="url" id="form-url" placeholder="https://myapp.com or http://localhost:3000" required>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-fetch-favicon" title="Auto-detect favicon icon">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto Icon
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="form-category">Category *</label>
+                        <select id="form-category" required>
+                            <option value="webapps">🚀 Web App</option>
+                            <option value="websites">🌐 Website</option>
+                            <option value="tools">🛠️ Dev Tool</option>
+                            <option value="projects">📁 Project</option>
+                            <option value="bookmarks">🔖 Bookmark</option>
+                        </select>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="form-group">
+                        <label for="form-status">Status Badge</label>
+                        <select id="form-status">
+                            <option value="live">🟢 Live</option>
+                            <option value="staging">🟡 Staging</option>
+                            <option value="dev">🔵 Development</option>
+                            <option value="local">🟣 Localhost</option>
+                            <option value="offline">⚪ Offline / Archived</option>
+                        </select>
+                    </div>
+
+                    <!-- Icon / Emoji -->
+                    <div class="form-group">
+                        <label for="form-icon">Custom Icon (Emoji or FontAwesome class)</label>
+                        <input type="text" id="form-icon" placeholder="e.g. 🚀 or fa-solid fa-code">
+                    </div>
+
+                    <!-- Accent Color Theme for Card -->
+                    <div class="form-group">
+                        <label for="form-accent">Card Theme Style</label>
+                        <select id="form-accent">
+                            <option value="default">Default Accent</option>
+                            <option value="gradient-blue">Ocean Blue</option>
+                            <option value="gradient-purple">Deep Purple</option>
+                            <option value="gradient-emerald">Emerald Green</option>
+                            <option value="gradient-amber">Sunset Amber</option>
+                            <option value="gradient-rose">Neon Rose</option>
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group full">
+                        <label for="form-description">Description</label>
+                        <textarea id="form-description" rows="2" placeholder="Brief summary of what this website or app does..."></textarea>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="form-group full">
+                        <label for="form-tags">Tags (Comma-separated)</label>
+                        <input type="text" id="form-tags" placeholder="e.g. react, node, design, production, client">
+                    </div>
+
+                    <!-- Checkbox Favorites -->
+                    <div class="form-group full checkbox-group">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="form-favorite">
+                            <span class="checkmark"></span>
+                            <span class="label-text"><i class="fa-solid fa-star star-icon"></i> Mark as Pinned Favorite</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="modal-link-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="modal-link-submit">
+                        <i class="fa-solid fa-check"></i> Save Link
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: QR CODE PREVIEW -->
+    <div class="modal-overlay hidden" id="modal-qr">
+        <div class="modal-card modal-sm">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-qrcode"></i> Mobile Launch QR Code</h3>
+                <button class="modal-close" id="modal-qr-close">&times;</button>
+            </div>
+            <div class="qr-content">
+                <h4 id="qr-target-title">Target App</h4>
+                <p id="qr-target-url" class="qr-url-text">https://example.com</p>
+                <div id="qr-code-display" class="qr-box"></div>
+                <p class="qr-instructions">Scan with your smartphone camera to quickly open on mobile.</p>
+            </div>
+            <div class="modal-footer flex-center">
+                <button class="btn btn-secondary" id="qr-modal-close-btn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: BACKUP & RESTORE DATA -->
+    <div class="modal-overlay hidden" id="modal-backup">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-database"></i> Backup & Restore Data</h3>
+                <button class="modal-close" id="modal-backup-close">&times;</button>
+            </div>
+            <div class="backup-content">
+                <div class="backup-option-card">
+                    <div class="backup-icon"><i class="fa-solid fa-download"></i></div>
+                    <div class="backup-info">
+                        <h4>Export Directory Backup</h4>
+                        <p>Save all your links, categories, favorites, and settings as a downloadable JSON file.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-export-json">
+                        <i class="fa-solid fa-file-export"></i> Download JSON
+                    </button>
+                </div>
+
+                <div class="backup-divider"><span>OR</span></div>
+
+                <div class="backup-option-card">
+                    <div class="backup-icon"><i class="fa-solid fa-upload"></i></div>
+                    <div class="backup-info">
+                        <h4>Import Backup File</h4>
+                        <p>Restore or merge links from a previously exported JSON backup file.</p>
+                    </div>
+                    <label class="btn btn-secondary btn-file-upload">
+                        <i class="fa-solid fa-file-import"></i> Choose JSON File
+                        <input type="file" id="import-json-file" accept=".json" class="hidden-file-input">
+                    </label>
+                </div>
+
+                <div class="backup-divider"><span>RESET OPTIONS</span></div>
+                <div class="backup-option-card danger">
+                    <div class="backup-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="backup-info">
+                        <h4>Reset to Default Sample Apps</h4>
+                        <p>Restores pre-configured sample links while wiping local link overrides.</p>
+                    </div>
+                    <button class="btn btn-danger" id="btn-reset-defaults">
+                        <i class="fa-solid fa-arrow-rotate-left"></i> Restore Defaults
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACCENT PALETTE MODAL / DROPDOWN POPUP -->
+    <div class="accent-picker-popup hidden" id="accent-picker">
+        <div class="accent-picker-header">Select Accent Color</div>
+        <div class="accent-options">
+            <button class="accent-dot indigo active" data-accent="indigo" title="Indigo Night"></button>
+            <button class="accent-dot cyan" data-accent="cyan" title="Cyber Cyan"></button>
+            <button class="accent-dot emerald" data-accent="emerald" title="Emerald Glow"></button>
+            <button class="accent-dot violet" data-accent="violet" title="Neon Violet"></button>
+            <button class="accent-dot amber" data-accent="amber" title="Sunset Amber"></button>
+            <button class="accent-dot rose" data-accent="rose" title="Crimson Rose"></button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
