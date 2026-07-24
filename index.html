@@ -208,15 +208,21 @@
                         <input type="text" id="form-title" placeholder="e.g. Book Library App, My Blog, GitHub Repos" required>
                     </div>
 
-                    <!-- URL -->
+                    <!-- Live Target URL -->
                     <div class="form-group full">
-                        <label for="form-url">Target URL *</label>
+                        <label for="form-url">Target Live URL *</label>
                         <div class="url-input-wrapper">
-                            <input type="url" id="form-url" placeholder="https://myapp.com or http://localhost:3000" required>
+                            <input type="url" id="form-url" placeholder="https://myapp.netlify.app or https://myapp.com" required>
                             <button type="button" class="btn btn-secondary btn-sm" id="btn-fetch-favicon" title="Auto-detect favicon icon">
                                 <i class="fa-solid fa-wand-magic-sparkles"></i> Auto Icon
                             </button>
                         </div>
+                    </div>
+
+                    <!-- Local Dev URL / Path -->
+                    <div class="form-group full">
+                        <label for="form-local-url">Local Dev URL / Path (Optional)</label>
+                        <input type="text" id="form-local-url" placeholder="e.g. http://localhost:3000 or file:///d:/myproject/index.html">
                     </div>
 
                     <!-- Category -->

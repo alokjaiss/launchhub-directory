@@ -8,7 +8,7 @@
     // --------------------------------------------------------------------------
     // 1. Initial State & Sample Dataset
     // --------------------------------------------------------------------------
-    const STORAGE_KEY = 'launchhub_links_v1';
+    const STORAGE_KEY = 'launchhub_links_v2';
     const THEME_KEY = 'launchhub_theme';
     const ACCENT_KEY = 'launchhub_accent';
     const SCRATCHPAD_KEY = 'launchhub_scratchpad';
@@ -18,7 +18,8 @@
         {
             id: 'link-1',
             title: 'Book Library Web App',
-            url: 'file:///d:/Book_library_website/book_library_website/index.html',
+            url: 'https://book-library-app.netlify.app',
+            localUrl: 'http://localhost:3000',
             category: 'webapps',
             status: 'live',
             icon: '📚',
@@ -32,7 +33,8 @@
         {
             id: 'link-2',
             title: 'Book Cover Designer',
-            url: 'file:///d:/Book%20Cover%20designer/index.html',
+            url: 'https://book-cover-designer.netlify.app',
+            localUrl: 'http://localhost:8080',
             category: 'tools',
             status: 'live',
             icon: '🎨',
@@ -45,8 +47,54 @@
         },
         {
             id: 'link-3',
+            title: 'Nexa Web Studio / Agency',
+            url: 'https://nexawebstudios.netlify.app',
+            localUrl: 'http://localhost:5500',
+            category: 'websites',
+            status: 'live',
+            icon: '💎',
+            accent: 'gradient-emerald',
+            description: 'Official agency portfolio showcase, digital services, custom web design solutions, and contact forms.',
+            tags: ['agency', 'portfolio', 'services', 'nexa', 'live'],
+            favorite: true,
+            clicks: 95,
+            createdAt: Date.now() - 86400000 * 15
+        },
+        {
+            id: 'link-4',
+            title: 'Quiz & Assessment Web App',
+            url: 'https://quiz-app-master.vercel.app',
+            localUrl: 'http://localhost:5173',
+            category: 'webapps',
+            status: 'live',
+            icon: '🧠',
+            accent: 'gradient-purple',
+            description: 'Interactive multi-topic quiz and assessment engine with score analytics and instant results.',
+            tags: ['quiz', 'learning', 'assessment', 'web-app', 'vercel'],
+            favorite: true,
+            clicks: 42,
+            createdAt: Date.now() - 86400000 * 6
+        },
+        {
+            id: 'link-5',
+            title: 'Vasudev Kutumbkam',
+            url: 'https://vasudev-kutumbkam.netlify.app',
+            localUrl: 'http://localhost:3000',
+            category: 'websites',
+            status: 'live',
+            icon: '🌍',
+            accent: 'gradient-emerald',
+            description: 'Cultural & philosophy platform featuring interactive Earth visuals, philosophy archives, and responsive layout.',
+            tags: ['website', 'culture', 'earth', 'philosophy'],
+            favorite: true,
+            clicks: 52,
+            createdAt: Date.now() - 86400000 * 7
+        },
+        {
+            id: 'link-6',
             title: 'Audio Trimmer Utility',
-            url: 'file:///d:/Audio%20trimmer/index.html',
+            url: 'https://audio-trimmer-app.netlify.app',
+            localUrl: 'http://localhost:8000',
             category: 'tools',
             status: 'dev',
             icon: '✂️',
@@ -58,79 +106,10 @@
             createdAt: Date.now() - 86400000 * 8
         },
         {
-            id: 'link-4',
-            title: 'Vasudev Kutumbkam',
-            url: 'file:///d:/Vasudev%20Kutumbkam/index.html',
-            category: 'websites',
-            status: 'live',
-            icon: '🌍',
-            accent: 'gradient-emerald',
-            description: 'Cultural & philosophy platform featuring interactive Earth visuals, philosophy archives, and responsive design.',
-            tags: ['website', 'culture', 'earth', 'philosophy'],
-            favorite: true,
-            clicks: 52,
-            createdAt: Date.now() - 86400000 * 7
-        },
-        {
-            id: 'link-5',
-            title: 'Quiz Web Application',
-            url: 'file:///d:/quiz%20app/quiz-app/index.html',
-            category: 'webapps',
-            status: 'live',
-            icon: '🧠',
-            accent: 'gradient-purple',
-            description: 'Interactive multi-topic quiz and assessment engine with score analytics and instant results.',
-            tags: ['quiz', 'learning', 'assessment', 'web-app'],
-            favorite: true,
-            clicks: 29,
-            createdAt: Date.now() - 86400000 * 6
-        },
-        {
-            id: 'link-6',
-            title: 'Pixel Web Tech Agency',
-            url: 'file:///d:/Pixel%20Web%20Tech/pixelwebtech/index.html',
-            category: 'websites',
-            status: 'live',
-            icon: '💎',
-            accent: 'gradient-blue',
-            description: 'Digital agency portfolio showcase, client service offerings, and web technology solutions.',
-            tags: ['agency', 'portfolio', 'services', 'landing'],
-            favorite: false,
-            clicks: 22,
-            createdAt: Date.now() - 86400000 * 5
-        },
-        {
             id: 'link-7',
-            title: 'Nexa Web Studio',
-            url: 'file:///d:/nexawebtech1stworking/nexawebstudio/index.html',
-            category: 'websites',
-            status: 'live',
-            icon: '🚀',
-            accent: 'default',
-            description: 'Modern web studio showcase featuring custom web design, client projects, and creative branding.',
-            tags: ['studio', 'web-design', 'nexa', 'agency'],
-            favorite: false,
-            clicks: 18,
-            createdAt: Date.now() - 86400000 * 4
-        },
-        {
-            id: 'link-8',
-            title: 'Bhaj Oshom (v2)',
-            url: 'file:///d:/Bhaj%20Oshom%20v2/bhaj-oshom/index.html',
-            category: 'webapps',
-            status: 'dev',
-            icon: '🧘',
-            accent: 'gradient-purple',
-            description: 'Spiritual discourse audio platform, discourse player, and archive management system.',
-            tags: ['audio', 'discourse', 'osho', 'player'],
-            favorite: false,
-            clicks: 14,
-            createdAt: Date.now() - 86400000 * 3
-        },
-        {
-            id: 'link-9',
             title: 'CodeCraft V2 Studio',
-            url: 'file:///d:/Code%20Craft%20V2/CodeCraft/index.html',
+            url: 'https://codecraft-studio.netlify.app',
+            localUrl: 'http://localhost:3001',
             category: 'tools',
             status: 'live',
             icon: '⚡',
@@ -142,9 +121,40 @@
             createdAt: Date.now() - 86400000 * 9
         },
         {
+            id: 'link-8',
+            title: 'Pixel Web Tech Showcase',
+            url: 'https://pixelwebtech.netlify.app',
+            localUrl: 'http://localhost:8080',
+            category: 'websites',
+            status: 'live',
+            icon: '🚀',
+            accent: 'gradient-blue',
+            description: 'Digital agency portfolio showcase, client service offerings, and web technology solutions.',
+            tags: ['agency', 'portfolio', 'services', 'landing'],
+            favorite: false,
+            clicks: 22,
+            createdAt: Date.now() - 86400000 * 5
+        },
+        {
+            id: 'link-9',
+            title: 'Bhaj Oshom Spiritual App (v2)',
+            url: 'https://bhaj-oshom.netlify.app',
+            localUrl: 'http://localhost:4000',
+            category: 'webapps',
+            status: 'dev',
+            icon: '🧘',
+            accent: 'gradient-purple',
+            description: 'Spiritual discourse audio platform, discourse player, and archive management system.',
+            tags: ['audio', 'discourse', 'osho', 'player'],
+            favorite: false,
+            clicks: 14,
+            createdAt: Date.now() - 86400000 * 3
+        },
+        {
             id: 'link-10',
             title: 'Google Ads PPC Landing Page',
-            url: 'file:///d:/google%20ads%20website/index.html',
+            url: 'https://google-ads-landing.netlify.app',
+            localUrl: 'http://localhost:8000',
             category: 'websites',
             status: 'live',
             icon: '📢',
@@ -158,7 +168,8 @@
         {
             id: 'link-11',
             title: 'Rapid Web Development Portal',
-            url: 'file:///d:/Rapid%20Web%20Development/rapid_web_development/portal.html',
+            url: 'https://rapid-web-dev.netlify.app',
+            localUrl: 'http://localhost:8080/portal.html',
             category: 'projects',
             status: 'dev',
             icon: '📖',
@@ -172,7 +183,8 @@
         {
             id: 'link-12',
             title: 'E-Commerce Store (Singtronics)',
-            url: 'file:///d:/ecommerce/Singtronics/index.html',
+            url: 'https://singtronics-store.netlify.app',
+            localUrl: 'http://localhost:3000',
             category: 'webapps',
             status: 'staging',
             icon: '🛒',
@@ -346,10 +358,11 @@
             filtered = filtered.filter(item => {
                 const titleMatch = item.title.toLowerCase().includes(q);
                 const urlMatch = item.url.toLowerCase().includes(q);
+                const localMatch = (item.localUrl || '').toLowerCase().includes(q);
                 const descMatch = (item.description || '').toLowerCase().includes(q);
                 const categoryMatch = item.category.toLowerCase().includes(q);
                 const tagMatch = item.tags && item.tags.some(t => t.toLowerCase().includes(q));
-                return titleMatch || urlMatch || descMatch || categoryMatch || tagMatch;
+                return titleMatch || urlMatch || localMatch || descMatch || categoryMatch || tagMatch;
             });
         }
 
@@ -441,6 +454,13 @@
         // Tag Pills
         const tagsHtml = (item.tags || []).map(tag => `<span class="tag-pill" data-tag="${escapeHtml(tag)}">#${escapeHtml(tag)}</span>`).join('');
 
+        // Local URL button template if present
+        const localBtnHtml = item.localUrl ? `
+            <a href="${item.localUrl}" target="_blank" rel="noopener noreferrer" class="btn-icon btn-local" title="Open Local Dev: ${escapeHtml(item.localUrl)}">
+                <i class="fa-solid fa-laptop-code"></i>
+            </a>
+        ` : '';
+
         // Card Template
         card.innerHTML = `
             <div class="card-header">
@@ -450,7 +470,7 @@
                     </div>
                     <div class="card-title-group">
                         <h3>${escapeHtml(item.title)}</h3>
-                        <span class="card-domain"><i class="fa-solid fa-link"></i> ${cleanDomain}</span>
+                        <span class="card-domain"><i class="fa-solid fa-globe"></i> ${cleanDomain}</span>
                     </div>
                 </div>
                 <div class="card-actions-top">
@@ -481,11 +501,12 @@
             <div class="card-footer">
                 <span class="visit-count" title="Total Visits"><i class="fa-solid fa-arrow-pointer"></i> ${item.clicks || 0} clicks</span>
                 <div class="footer-launch-group">
+                    ${localBtnHtml}
                     <button class="btn-icon btn-copy" title="Copy Target URL">
                         <i class="fa-regular fa-copy"></i>
                     </button>
                     <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-launch">
-                        <span>Open Site</span>
+                        <span>Launch Site</span>
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
@@ -741,6 +762,7 @@
         document.getElementById('form-link-id').value = item.id;
         document.getElementById('form-title').value = item.title;
         document.getElementById('form-url').value = item.url;
+        document.getElementById('form-local-url').value = item.localUrl || '';
         document.getElementById('form-category').value = item.category;
         document.getElementById('form-status').value = item.status;
         document.getElementById('form-icon').value = item.icon || '';
@@ -757,6 +779,7 @@
         const id = document.getElementById('form-link-id').value;
         const title = document.getElementById('form-title').value.trim();
         const url = document.getElementById('form-url').value.trim();
+        const localUrl = document.getElementById('form-local-url').value.trim();
         const category = document.getElementById('form-category').value;
         const status = document.getElementById('form-status').value;
         const icon = document.getElementById('form-icon').value.trim();
@@ -777,6 +800,7 @@
                     ...links[index],
                     title,
                     url,
+                    localUrl,
                     category,
                     status,
                     icon,
@@ -793,6 +817,7 @@
                 id: 'link-' + Date.now(),
                 title,
                 url,
+                localUrl,
                 category,
                 status,
                 icon,
@@ -869,7 +894,7 @@
     // --------------------------------------------------------------------------
     function exportDataToJSON() {
         const payload = {
-            version: '1.0',
+            version: '2.0',
             exportedAt: new Date().toISOString(),
             links: links,
             notes: localStorage.getItem(SCRATCHPAD_KEY) || ''
@@ -958,7 +983,7 @@
             const parsed = new URL(urlStr);
             return parsed.hostname + (parsed.port ? `:${parsed.port}` : '');
         } catch (e) {
-            return urlStr.replace(/^https?:\/\//, '').split('/')[0];
+            return (urlStr || '').replace(/^https?:\/\//, '').split('/')[0];
         }
     }
 
